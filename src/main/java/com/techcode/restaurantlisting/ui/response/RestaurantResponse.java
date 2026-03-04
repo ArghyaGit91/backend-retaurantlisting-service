@@ -1,7 +1,7 @@
 package com.techcode.restaurantlisting.ui.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.techcode.restaurantlisting.dto.RestaurantDTO;
+import com.techcode.restaurantlisting.dto.Restaurant;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 
@@ -20,9 +19,9 @@ import java.util.List;
 public class RestaurantResponse extends BaseUIResponse implements Serializable {
 
     @JsonProperty("restaurant")
-    RestaurantDTO restaurantDTO;
+    Restaurant restaurant;
 
-    private List<RestaurantDTO> restaurantList = new ArrayList<>();
+    private List<Restaurant> restaurantList = new ArrayList<>();
 
 
 }

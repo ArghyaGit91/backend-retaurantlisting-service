@@ -1,7 +1,7 @@
 package com.techcode.restaurantlisting.bl;
 
 import com.google.gson.Gson;
-import com.techcode.restaurantlisting.dto.RestaurantDTO;
+import com.techcode.restaurantlisting.dto.Restaurant;
 import com.techcode.restaurantlisting.entity.RestaurantEntity;
 import com.techcode.restaurantlisting.mapper.RestaurantMapper;
 import com.techcode.restaurantlisting.service.RestaurantService;
@@ -12,11 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Component
 @Slf4j
@@ -37,16 +34,16 @@ public class RestaurantBL {
         RestaurantResponse restaurantResponse = new RestaurantResponse();
         List<RestaurantEntity> restaurantList = restaurantService.getAllRestaurants();
 //        List<RestaurantDTO> restaurantDTOList = restaurantList.stream().map( restaurantEntity -> restaurantMapper.mapRestaurantEntityToRestaurantDTO(restaurantEntity)).toList();
-        List<RestaurantDTO> restaurantDTOList = restaurantList.stream().map(restaurantMapper::mapRestaurantEntityToRestaurantDTO).toList();
+        List<Restaurant> restaurantDTOList = restaurantList.stream().map(restaurantMapper::mapRestaurantEntityToRestaurantDTO).toList();
         restaurantResponse.setRestaurantList(restaurantDTOList);
 
         return restaurantResponse;
     }
 
-    public BaseUIResponse saveRestaurant(RestaurantDTO restaurantDTO) {
+    public BaseUIResponse saveRestaurant(Restaurant restaurant) {
 
         RestaurantEntity restaurantEntity = restaurantService.saveRestaurant(
-                restaurantMapper.mapRestaurantDTOToRestaurantEntity(restaurantDTO)
+                restaurantMapper.mapRestaurantDTOToRestaurantEntity(restaurant)
         );
 //        BaseUIResponse response = new BaseUIResponse();
         if (restaurantEntity!= null){
@@ -58,7 +55,7 @@ public class RestaurantBL {
 
     public RestaurantResponse getRestaurantById(Integer id) {
         Optional<RestaurantEntity> restaurant = restaurantService.getRestaurantById(id);
-        RestaurantDTO restaurantDTO = null;
+        Restaurant restaurantDTO = null;
         if (restaurant.isPresent()) {
             Gson gson = new Gson();
             String json = gson.toJson(restaurant.get());
@@ -66,7 +63,22 @@ public class RestaurantBL {
             restaurantDTO = restaurantMapper.mapRestaurantEntityToRestaurantDTO(restaurant.get());
         }
         RestaurantResponse restaurantResponse = new RestaurantResponse();
-        restaurantResponse.setRestaurantDTO(restaurantDTO);
+        restaurantResponse.setRestaurant(restaurantDTO);
+
+        return restaurantResponse;
+    }
+
+    public Restaurant getRestaurantByIdInternal(Integer id) {
+        Optional<Restaurant> restaurant = restaurantService.getRestaurantByIdInternal(id);
+        Restaurant restaurantResponse = null;
+        if (restaurant.isPresent()) {
+            Gson gson = new Gson();
+            String json = gson.toJson(restaurant.get());
+            log.info("RestaurantEntity: -{}",json);
+//            restaurantDTO = restaurantMapper.mapRestaurantEntityToRestaurantDTO(restaurant.get());
+            restaurantResponse = restaurant.get();
+        }
+
 
         return restaurantResponse;
     }

@@ -1,7 +1,7 @@
 package com.techcode.restaurantlisting.controller;
 
 import com.techcode.restaurantlisting.bl.RestaurantBL;
-import com.techcode.restaurantlisting.dto.RestaurantDTO;
+import com.techcode.restaurantlisting.dto.Restaurant;
 import com.techcode.restaurantlisting.ui.response.BaseUIResponse;
 import com.techcode.restaurantlisting.ui.response.RestaurantResponse;
 import jakarta.validation.Valid;
@@ -35,10 +35,18 @@ public class RestaurantController {
     }
 
     @PostMapping(value = "/api/addRestaurant", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<BaseUIResponse> saveRestaurantInDB(@RequestBody @Valid RestaurantDTO restaurantDTO){
+    public ResponseEntity<BaseUIResponse> saveRestaurantInDB(@RequestBody @Valid Restaurant restaurant){
 
-        BaseUIResponse response = restaurantBL.saveRestaurant(restaurantDTO);
+        BaseUIResponse response = restaurantBL.saveRestaurant(restaurant);
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping(value = "/internal/fetchRestaurant/{id}",produces = "application/json")
+    public ResponseEntity<Restaurant> getRestaurantByIdInternal(@PathVariable("id") Integer id){
+
+        Restaurant restaurantResponse = restaurantBL.getRestaurantByIdInternal(id);
+
+        return new ResponseEntity<>(restaurantResponse, HttpStatus.OK);
     }
 }

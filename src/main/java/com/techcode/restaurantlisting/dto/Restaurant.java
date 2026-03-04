@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class RestaurantDTO {
+public class Restaurant {
     private Integer id;
     private String restaurantName;
     private String address;
